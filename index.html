@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Turnover handoff · TidyPair</title>
+<meta name="description" content="Plan turnover photos, flag exceptions and draft a message for the host. Use this free checklist in your browser or download a one-page PDF for US Letter paper.">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#123e39;--text:#213d38;--hint:#47635e;--line:#d5e0da;--paper:#fffefa;--mint:#e7f2e8;--lime:#c9f4a5;--accent:#236653;--sun:#fab971;--max:880px}
+body{margin:0;color:var(--text);background:#edf1eb;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;-webkit-text-size-adjust:100%}
+button,input,select{font:inherit;color:inherit}
+button,.pick{touch-action:manipulation;cursor:pointer}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border:1px solid transparent;padding:9px 15px;border-radius:10px;font-size:15px;font-weight:650;background:transparent;white-space:nowrap}
+button svg{width:17px;height:17px}
+svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none;display:block}
+.primary{background:var(--ink);color:#fff}
+button:hover{background:#dce8dd}
+.primary:hover{background:#21594f}
+button:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #bf560d;outline-offset:3px}
+.tools,.sheet,.quiet{width:min(calc(100% - 40px),var(--max));margin:auto}
+.tools,.end,.section-title,.brand,.buttons,.legend,.quiet{display:flex;align-items:center;justify-content:space-between}
+.tools{padding:20px 0 16px;gap:12px}
+.brand{gap:9px;color:var(--ink);font-weight:760;font-size:23px;letter-spacing:-.8px}
+.brand svg{height:32px;width:32px}
+.buttons{gap:8px}
+.sheet{background:var(--paper);border:1px solid #d7dfd6;border-radius:22px;overflow:hidden;box-shadow:0 10px 32px #10342009}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:24px;color:var(--ink);padding:30px 38px;background:#e1efe3;border-bottom:1px solid #cadfce;position:relative}
+.eyebrow,.mini,.step,.kicker{font-size:12px;font-weight:720;letter-spacing:1.35px;line-height:1.2;text-transform:uppercase;color:var(--accent)}
+.eyebrow{display:flex;align-items:center;gap:9px}
+.eyebrow:before{content:"";display:inline-block;background:#357161;width:23px;height:2px}
+h1,h2,p{margin:0}
+h1{font:normal clamp(38px,5.5vw,55px)/1.05 Georgia,"Times New Roman",serif;letter-spacing:-1.9px;margin:8px 0}
+.hero p{font-size:16px;color:#305b51;max-width:440px}
+.download{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin:6px 0 -9px;font-size:15px;font-weight:650;color:var(--ink);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#548879}
+.download:hover{text-decoration-color:currentColor;color:var(--accent)}
+.download svg{height:18px;width:18px;stroke-width:2}
+.art{width:183px;height:auto;max-width:27%}
+.inside{padding:24px 38px 0}
+.meta{display:grid;grid-template-columns:1.08fr .95fr 1.1fr;gap:16px;align-items:end}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.field>span:first-child{font-size:14px;font-weight:650;color:var(--ink)}
+input[type=text],input[type=date],select{display:block;padding:10px 12px;width:100%;min-width:0;max-width:100%;border:1px solid #b7c9bd;border-radius:8px;background:#fff;min-height:46px;color:var(--ink);line-height:1.35;font-size:16px}
+input[type=date]{appearance:none;-webkit-appearance:none}
+input::-webkit-date-and-time-value{margin:0;text-align:left}
+input::placeholder{color:#637670;opacity:1}
+.privacy{margin:9px 0 0;font-size:13px;color:var(--hint)}
+section{margin-top:26px;min-width:0}
+.section-title{gap:12px;flex-wrap:wrap;align-items:center}
+h2{display:flex;align-items:center;gap:11px;color:var(--ink);font-size:22px;font-weight:705;line-height:1.22;letter-spacing:-.55px}
+.step{color:var(--accent);font-variant-numeric:tabular-nums;letter-spacing:0;font-size:13px;border:1px solid #a6c3b2;border-radius:100%;width:29px;height:29px;flex:none;display:inline-grid;place-items:center}
+.note{margin:7px 0 13px;color:var(--hint);font-size:15px;line-height:1.42}
+.count{font-size:14px;font-variant-numeric:tabular-nums;font-weight:650;color:var(--accent)}
+.grid{border:1px solid var(--line);border-radius:12px;background:white;overflow:hidden}
+.row{display:grid;grid-template-columns:minmax(115px,1fr) minmax(175px,2fr) 90px 90px;align-items:center;min-height:56px;column-gap:5px;padding:0 12px 0 17px;position:relative}
+.row+.row{border-top:1px solid var(--line)}
+.row.header{background:#ebf1eb;font-size:12px;color:#35564c;text-transform:uppercase;letter-spacing:1px;font-weight:720;min-height:38px}
+.header>span:nth-last-child(-n+2){text-align:center}
+.row:hover:not(.header){background:#f8fbf6}
+.row.chosen{background:#f9fcf8}
+.row.done{background:#edf7eb}
+.row.chosen:before{content:"";height:100%;width:3px;background:#64947c;position:absolute;left:0}
+.area{display:flex;align-items:center;gap:10px;font-weight:650;color:var(--ink);line-height:1.2}
+.area svg{height:22px;width:22px;color:#326957}
+.view{font-size:15px;color:var(--hint);padding:6px 0}
+.pick{position:relative;display:flex;gap:8px;justify-content:center;align-items:center;min-height:44px;font-size:15px}
+.row .pick{height:100%}
+.pick input{position:absolute;opacity:0;width:100%;height:100%;margin:0;inset:0;cursor:pointer}
+.box{width:22px;height:22px;flex:none;border:1.5px solid #719485;border-radius:5px;display:grid;place-items:center;background:white;pointer-events:none}
+.pick input:focus-visible+.box{outline:3px solid #bf560d;outline-offset:3px}
+.pick input:disabled{cursor:default}
+.pick input:disabled+.box{border-color:#c4d0c9;background:#f0f3ef}
+.pick .box svg{width:17px;height:17px;display:none;stroke-width:2.6}
+.pick input:checked+.box{background:var(--ink);border-color:var(--ink);color:white}
+.pick input:checked+.box svg{display:block}
+#custom{font-size:15px;min-height:40px;padding:6px 1px;border:0;border-radius:0;border-bottom:1px solid #a4bcac;background:transparent}
+#custom:focus-visible{outline-offset:1px}
+.legend{gap:12px;align-items:flex-start;color:var(--hint);font-size:14px;margin-top:11px;justify-content:start}
+.legend svg{width:19px;height:19px;margin-top:1px;color:#376c5c}
+.issue{padding-top:21px;border-top:1px solid var(--line)}
+.issue .pick{min-height:36px;color:var(--ink);font-weight:550}
+.issue .note{margin-top:4px}
+#details{background:#fff;min-height:49px}
+.message{padding:23px 24px 21px;margin:26px 0 23px;border:1px solid #cbded0;border-radius:14px;background:#eff6ed}
+.message .note{margin-bottom:12px}
+#draft{font:normal 18px/1.48 Georgia,"Times New Roman",serif;color:#123c35;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
+#copy{min-height:40px}
+#feedback{font-weight:600;font-size:14px;color:var(--ink);margin-top:10px}
+#feedback:empty{display:none}
+.end{border-top:1px solid var(--line);padding:17px 0;gap:10px;font-size:13px;color:var(--hint)}
+.end b{color:var(--ink)}
+.quiet{font-size:13px;line-height:1.5;text-align:center;color:var(--hint);padding:14px 0 28px;justify-content:center;gap:7px}
+.quiet svg{height:15px;width:15px}
+.print{display:none}
+dialog{width:min(380px,calc(100% - 36px));padding:24px;border:none;border-radius:16px;background:#fffefa;color:var(--text)}
+dialog::backdrop{background:#11383069}
+dialog p{font-size:16px;line-height:1.45;margin:12px 0 20px}
+dialog .buttons{justify-content:end}
+.sprites{position:absolute;width:0;height:0;overflow:hidden}
+@media screen and (max-width:730px){
+ .tools,.sheet,.quiet{width:min(100% - 24px,var(--max))}
+ .tools{padding:12px 0}
+ .buttons{gap:4px}
+ .brand{font-size:21px;gap:5px}
+ .brand svg{width:29px;height:29px}
+ button{padding:9px 12px}
+ .hero{padding:24px 22px}
+ .inside{padding:20px 22px 0}
+ .meta{grid-template-columns:1fr 1fr;gap:14px 12px}
+ .meta .field:last-child{grid-column:1/-1}
+ .row{grid-template-columns:minmax(100px,1fr) minmax(145px,1.6fr) 64px 64px;padding:0 9px 0 12px}
+ .area{gap:6px}
+ .area svg{width:18px;height:18px}
+ #custom{font-size:16px}
+ .issue .pick{min-height:44px}
+ .message{padding:16px}
+ .end{font-size:12px;flex-wrap:wrap}
+}
+@media screen and (max-width:560px){
+ .tools,.quiet{width:100%;padding-left:15px;padding-right:15px}
+ .sheet{width:100%;border-radius:0;border-left:0;border-right:0;box-shadow:none}
+ .hero{padding:22px 17px;display:block}
+ .hero .art{position:absolute;top:16px;right:16px;width:74px}
+ .eyebrow{font-size:10px;letter-spacing:1px}
+ .eyebrow:before{width:13px}
+ h1{font-size:clamp(29px,7.8vw,38px);letter-spacing:-1.15px}
+ .hero p{font-size:15px;max-width:380px;margin-top:10px}
+ .inside{padding:16px 16px 0}
+ .row{grid-template-columns:minmax(0,1fr) 62px 62px;column-gap:2px;grid-template-rows:auto auto;padding:11px 3px 11px 12px}
+ .row .area{grid-column:1;grid-row:1}
+ .row .view{grid-column:1;grid-row:2;padding:4px 0 0;line-height:1.3;font-size:14px;min-width:0}
+ .row .pick{grid-row:1/3}
+ .row .agreed{grid-column:2}
+ .row .taken{grid-column:3}
+ .row.header{grid-template-rows:auto;letter-spacing:.45px;font-size:11px}
+ .header>span:nth-child(2){display:none}
+ .header>span:nth-child(1):after{content:" & photo"}
+ .row:last-child .view{padding:1px 0 2px;margin-right:4px}
+ .box{width:24px;height:24px}
+ #custom{padding:6px 0 3px}
+ section{margin-top:23px}
+ .section-title{gap:8px}
+ h2{font-size:20px;gap:8px}
+ .count{font-size:13px}
+ .note{font-size:15px}
+ .issue .section-title{gap:2px}
+ .issue h2{width:100%}
+ .issue .pick{padding-right:7px}
+ .message{display:flex;flex-direction:column;gap:7px;margin-top:20px;margin-bottom:16px}
+ .message .section-title{display:contents}
+ .message .note{margin:0}
+ #copy{order:4;min-height:46px;margin-top:5px}
+ #draft{font-size:17px}
+ #feedback{order:5}
+ .end{flex-direction:column;gap:4px}
+ .quiet svg{display:none}
+}
+@media screen and (max-width:380px){
+ .hero .art{display:none}
+ .tools button{padding:7px 10px;font-size:14px;gap:6px}
+ .brand{font-size:19px}
+ .tools{gap:4px}
+ .tools .buttons{gap:0}
+ #clear svg{display:none}
+ .field>span:first-child{font-size:13px}
+ .row{grid-template-columns:minmax(0,1fr) 56px 56px;padding-left:9px}
+ .area{font-size:15px}
+ .row.header{font-size:10px}
+ .hero p{max-width:96%}
+ .inside{padding-left:13px;padding-right:13px}
+ .section-title{flex-wrap:wrap}
+ h2{font-size:19px}
+ .count{font-size:12px}
+}
+@page{size:letter portrait;margin:.42in .45in}
+@media print{
+ html,body{width:100%;margin:0;background:white;color:#1b3930;font:10pt/1.22 Arial,Helvetica,sans-serif}
+ .tools,.quiet,.screen,dialog,#copy,#feedback,.count,.meta input,.meta select,#details,#custom{display:none!important}
+ .print{display:block}
+ .sheet{width:100%;max-width:none;border:0;background:white;box-shadow:none;border-radius:0;overflow:visible}
+ .hero{background:white;border-bottom:1.5pt solid #123e39;padding:0 0 10pt;gap:18pt}
+ .art{width:95pt;max-height:65pt}
+ .eyebrow{font-size:8pt}
+ h1{font-size:28pt;margin:4pt 0 3pt;letter-spacing:-1pt}
+ .hero p{max-width:370pt;font-size:10pt}
+ .inside{padding:10pt 0 0}
+ .meta{gap:15pt}
+ .field{gap:3pt}
+ .field>span:first-child{font-size:9pt}
+ .value{min-height:18pt;border-bottom:1px solid #76867e;font-size:10pt;overflow-wrap:anywhere;padding:2pt 0}
+ .privacy{margin-top:5pt;font-size:8.5pt}
+ section{margin:12pt 0 0}
+ h2{font-size:14pt;letter-spacing:-.3pt;gap:6pt}
+ .step{font-size:9pt;height:17pt;width:17pt}
+ .note,.issue .note,.message .note{font-size:9.5pt;margin:4pt 0 6pt;line-height:1.24}
+ .grid{border-radius:4pt}
+ .row{grid-template-columns:112pt minmax(0,1fr) 53pt 53pt;min-height:30pt;padding:0 5pt 0 9pt}
+ .row.header{min-height:19pt;font-size:8pt}
+ .area{gap:5pt;font-size:10pt}
+ .area svg{width:14pt;height:14pt}
+ .view{font-size:9.5pt;padding:2pt 0}
+ .view .value{min-height:16pt;font-size:9.5pt}
+ .pick,.issue .pick{font-size:9.5pt;min-height:18pt}
+ .pick .box,.pick input:disabled+.box,.pick input:checked+.box{width:14pt;height:14pt;background:white;color:#123e39;border:1pt solid #47635e;border-radius:3pt}
+ .pick .box svg{width:11pt;height:11pt}
+ .legend{font-size:9pt;gap:6pt;margin-top:5pt}
+ .legend svg{width:11pt;height:11pt}
+ .issue{padding-top:9pt}
+ .issue .value{min-height:30pt}
+ .message{padding:10pt;margin:12pt 0 8pt;border-radius:5pt;background:white;border:1pt solid #719485;break-inside:avoid}
+ #draft,#paper-msg{font:11pt/1.32 Georgia,"Times New Roman",serif;overflow-wrap:anywhere}
+ .end{padding:6pt 0 0;font-size:8.5pt}
+}
+</style>
+</head>
+<body>
+<svg class="sprites" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="check" viewBox="0 0 20 20"><path d="m4 10 4 4 8-9"/></symbol>
+ <symbol id="entry" viewBox="0 0 24 24"><path d="M2 21h20M5 21V3h14v18M9 21V6l10-3M15 13h.2"/></symbol>
+ <symbol id="living" viewBox="0 0 24 24"><path d="M5 11V8a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3M6 18v2m12-2v2M7 14h10v-2a2.5 2.5 0 0 1 5 0v4a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-4a2.5 2.5 0 0 1 5 0Z"/></symbol>
+ <symbol id="kitchen" viewBox="0 0 24 24"><path d="M3 9h18v12H3zm1-6h16l1 6H3zm3 3h2m5 0h3M7 13h10v5H7z"/></symbol>
+ <symbol id="bed" viewBox="0 0 24 24"><path d="M2 19v-8h20v8M2 16h20M4 11V5h16v6M7 11V8h4v3m2 0V8h4v3"/></symbol>
+ <symbol id="bath" viewBox="0 0 24 24"><path d="M2 11h20m-2 0v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5v-3m1 0V5a2 2 0 0 1 4 0v1M7 7l4-2M8 19l-1 2m9-2 1 2"/></symbol>
+ <symbol id="extra" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5M9 12h6m-3-3v6"/></symbol>
+</svg>
+<header class="tools">
+ <div class="brand">
+  <svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" fill="#123e39" stroke="none" rx="10"/><path d="M8 14V9h5m8 0h5v5M8 20v5h5m13-5v5h-5" stroke="white"/><path d="m12 17 4 4 7-8" stroke="#c9f4a5" stroke-width="2.5"/></svg>
+  TidyPair
+ </div>
+ <div class="buttons">
+  <button type="button" id="clear"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9a8 8 0 1 1 0 7m-1-12v6h6"/></svg>Reset</button>
+  <button type="button" id="print" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5m0 9h3V8H3v9h3m0-4h12v8H6zM17 11h.5"/></svg>Print</button>
+ </div>
+</header>
+<main class="sheet">
+ <div class="hero">
+  <div>
+   <div class="eyebrow">Short-term rentals</div>
+   <h1>Turnover handoff</h1>
+   <p>Agree on the photos before you start. Give the host one clear update when you finish.</p>
+   <a class="download screen" href="Turnover-Handoff.pdf" download="Turnover-Handoff.pdf" type="application/pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download blank PDF (1 page)</a>
+  </div>
+  <svg class="art" viewBox="0 0 190 124" aria-hidden="true">
+   <g stroke="#408368" stroke-width="2.3"><path d="M7 26V8h19m138 0h19v18M7 98v18h19m138 0h19V98"/></g>
+   <path d="M26 95h136" stroke="#123e39" stroke-width="2"/>
+   <circle cx="139" cy="35" r="16" stroke="none" fill="#fac182"/>
+   <g stroke="#123e39" stroke-width="2">
+    <path d="M51 95V61l36-30 38 30v34Z" fill="#fffefa"/>
+    <path d="M104 42V28h11v23" fill="#fffefa"/>
+    <path d="m41 60 46-38 47 38-6 7-41-34-41 34Z" fill="#a4ccaa"/>
+    <path d="M77 95V67h20v28" fill="#a4ccaa"/>
+    <path d="M60 68h10v12H60zm44 0h11v12h-11zM60 74h10m34 0h11"/>
+    <path d="M92 81h.4"/>
+    <circle cx="87" cy="51" r="5" fill="#fac182"/>
+    <path d="M33 91c-15 0-5-36 1-36s15 36-1 36Z" fill="#a4ccaa"/>
+    <path d="M34 78v17m0-10-4-3m4-.5 4-4"/>
+    <circle cx="144" cy="86" r="19" fill="#c9f4a5"/>
+    <path d="m135 86 6 6 12-13" stroke-width="3.3"/>
+   </g>
+  </svg>
+ </div>
+ <form class="inside" id="worksheet" autocomplete="off">
+  <div class="meta">
+   <label class="field"><span>Job label</span><input id="job" type="text" maxlength="18" placeholder="e.g. Turn 07" autocorrect="off" spellcheck="false"><span class="value print" id="paper-job"></span></label>
+   <label class="field"><span>Visit date</span><input id="date" type="date" min="1900-01-01" max="9999-12-31"><span class="value print" id="paper-date"></span></label>
+   <label class="field"><span>Share photos via</span><select id="channel">
+     <option value="">Ask the host</option><option value="the host chat">Host chat</option><option value="the booking platform">Booking platform</option><option value="the shared album">Shared album</option><option value="email">Email</option><option value="a text message">Text message</option>
+    </select><span class="value print" id="paper-channel"></span></label>
+  </div>
+  <p class="privacy">Use a job label only. Leave out addresses, access codes and personal details.</p>
+  <section aria-labelledby="plan">
+   <div class="section-title"><h2 id="plan"><span class="step">01</span>Plan the photos</h2><output class="count" id="count" aria-live="polite">0 agreed</output></div>
+   <p class="note" id="directions">Check <b>Agreed</b> for the views the host wants. Mark <b>Taken</b> after each photo. Add a before photo only if requested, using the same angle.</p>
+   <div class="grid" role="group" aria-labelledby="plan" aria-describedby="directions">
+    <div class="row header" aria-hidden="true"><span>Room</span><span>Suggested after photo</span><span>Agreed</span><span>Taken</span></div>
+    <div class="row" data-name="entry"><div class="area"><svg aria-hidden="true"><use href="#entry"/></svg>Entry</div><div class="view">Inside view of the floor and mat</div></div>
+    <div class="row" data-name="living area"><div class="area"><svg aria-hidden="true"><use href="#living"/></svg>Living area</div><div class="view">Seating, cushions and table</div></div>
+    <div class="row" data-name="kitchen"><div class="area"><svg aria-hidden="true"><use href="#kitchen"/></svg>Kitchen</div><div class="view">Sink, counters and stovetop</div></div>
+    <div class="row" data-name="bedroom"><div class="area"><svg aria-hidden="true"><use href="#bed"/></svg>Bedroom</div><div class="view">Made bed and bedside tables</div></div>
+    <div class="row" data-name="bathroom"><div class="area"><svg aria-hidden="true"><use href="#bath"/></svg>Bathroom</div><div class="view">Vanity, towels and tub or shower</div></div>
+    <div class="row" data-name="extra area"><div class="area"><svg aria-hidden="true"><use href="#extra"/></svg>Extra area</div><div class="view"><input type="text" aria-label="Extra area and requested photo" id="custom" maxlength="30" placeholder="Room and view"><span class="print value" id="paper-custom"></span></div></div>
+   </div>
+   <p class="legend"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h5l2-3h4l2 3h5v13H3Z"/><circle cx="12" cy="13" r="4"/></svg>Frame only the agreed area. Keep people, keys, mail and personal belongings out of view.</p>
+  </section>
+  <section aria-labelledby="flag" class="issue">
+   <div class="section-title"><h2 id="flag"><span class="step">02</span>Flag exceptions only</h2>
+    <label class="pick"><input type="checkbox" id="none"><span class="box"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#check"/></svg></span>No exceptions</label></div>
+   <p class="note">Name the room, what’s missing or different and who needs to act. Add a detail photo only if agreed.</p>
+   <input type="text" aria-label="Exception and next action" id="details" maxlength="100" placeholder="Kitchen is out of coffee filters. Can you restock today?">
+   <div class="print value" id="paper-details"></div>
+  </section>
+  <section aria-labelledby="share" class="message">
+   <div class="section-title"><h2 id="share"><span class="step">03</span>Message the host</h2>
+    <button type="button" id="copy" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="7" width="12" height="14" rx="2"/><path d="M15 7V3H4v14h4"/></svg>Copy message</button>
+   </div>
+   <p class="note" id="help">Confirm the plan first. Share the agreed photos yourself when you finish.</p>
+   <p id="draft" class="screen"></p>
+   <p id="paper-msg" class="print"></p>
+   <p id="feedback" role="status"></p>
+  </section>
+  <footer class="end"><span>Made by <b>TidyPair</b> • independent worksheet</span><span>US Letter · 1 / 1</span></footer>
+ </form>
+</main>
+<div class="quiet"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Temporary worksheet. Nothing is sent or saved here. Print or copy before closing.</div>
+<dialog id="resetDialog" aria-labelledby="resetTitle">
+ <h2 id="resetTitle">Clear this worksheet?</h2>
+ <p>The job details, photo checks and note will be cleared.</p>
+ <div class="buttons"><button id="cancel" type="button" autofocus>Keep editing</button><button type="button" class="primary" id="reset">Clear all</button></div>
+</dialog>
+<script>
+'use strict'
+const byId=id=>document.getElementById(id)
+const form=byId('worksheet'),none=byId('none'),details=byId('details'),draft=byId('draft'),dialog=byId('resetDialog')
+function choice(row,kind,title){
+ const wrap=document.createElement('label')
+ wrap.className='pick '+kind
+ const check=document.createElement('input')
+ check.type='checkbox'
+ check.setAttribute('aria-label',title+' for '+row.dataset.name)
+ wrap.append(check)
+ const shape=document.createElement('span')
+ shape.className='box'
+ shape.innerHTML='<svg viewBox="0 0 20 20" aria-hidden="true"><use href="#check"/></svg>'
+ wrap.append(shape)
+ row.append(wrap)
+ return check
+}
+const rows=Array.from(document.querySelectorAll('.row[data-name]'),row=>({
+ row,agreed:choice(row,'agreed','Agreed view'),taken:choice(row,'taken','Photo taken')
+}))
+function text(id){return byId(id).value.trim().replace(/\s+/g,' ')}
+function show(id,value){byId(id).textContent=value}
+function join(names){return new Intl.ListFormat('en-US',{style:'long',type:'conjunction'}).format(names)}
+const shortDate=new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})
+function update(){
+ const job=text('job'),rawDate=byId('date').valueAsDate,channel=byId('channel')
+ const date=rawDate&&byId('date').validity.valid?shortDate.format(rawDate):''
+ const label=(job||'this turnover')+(date?' on '+date:'')
+ const names=[],missing=[]
+ for(const {row,agreed,taken} of rows){
+  taken.disabled=!agreed.checked
+  if(taken.disabled)taken.checked=false
+  row.classList.toggle('chosen',agreed.checked)
+  row.classList.toggle('done',taken.checked)
+  if(agreed.checked){
+   const name=row.dataset.name==='extra area'?(text('custom')||'extra area'):row.dataset.name
+   names.push(name)
+   if(!taken.checked)missing.push(name)
+  }
+ }
+ const n=names.length,k=n-missing.length
+ const issue=text('details')
+ none.disabled=!!issue
+ if(issue)none.checked=false
+ show('count',n?k+' of '+n+' taken':'0 agreed')
+ show('paper-job',job)
+ show('paper-date',date)
+ show('paper-channel',channel.value?channel.selectedOptions[0].textContent:'')
+ show('paper-custom',text('custom'))
+ show('paper-details',issue)
+ const ask=channel.value?'':' Where should I share the photos?'
+ const via=channel.value?' via '+channel.value:''
+ let message,help
+ if(!n){
+  message='Hi! Which rooms and angles would you like me to photograph for '+label+'?'+(ask||' I’ll send the photos'+via+'.')
+  help='Confirm the plan first. Share the agreed photos yourself when you finish.'
+ }else if(!k){
+  message='Hi! For '+label+', can you confirm these views — '+join(names)+'?'+(ask||' I’ll send the photos'+via+'.')
+  help='Send this for a quick scope check. The note updates as you mark photos taken.'
+ }else{
+  message='Hi! I have '+(k===n?(n===1?'the agreed photo':n===2?'both agreed photos':'all '+n+' agreed photos'):k+' of '+n+' agreed photos')+' for '+label+'.'
+  if(missing.length)message+=' Still to photograph — '+join(missing)+'.'
+  if(channel.value)message+=' I’ll share '+(k===1?'it':'them')+via+'.'
+  else message+=ask
+  if(!issue&&!none.checked)message+=' I’ll follow up after checking for exceptions.'
+  help=missing.length?'This is a progress update. Finish the remaining photos before the final handoff.':'Send the agreed photos separately. Check the note before sharing it.'
+ }
+ if(issue)message+=' '+issue+(/[.!?]$/.test(issue)?'':'.')
+ else if(none.checked)message+=' No exceptions to report.'
+ if(n&&k===n&&channel.value)message+=' Please confirm receipt.'
+ draft.textContent=message
+ show('help',help)
+ show('paper-msg',(!n&&!issue&&!none.checked)?'Hi! I have ____ of ____ agreed photos for '+(job||'_______________')+'. I’ll share them via '+(channel.value||'_______________')+'. Please confirm receipt.':message)
+ show('feedback','')
+}
+form.addEventListener('submit',event=>event.preventDefault())
+form.addEventListener('input',update)
+form.addEventListener('change',update)
+byId('clear').addEventListener('click',()=>dialog.showModal())
+byId('cancel').addEventListener('click',()=>dialog.close())
+function reset(){form.reset();update()}
+byId('reset').addEventListener('click',()=>{reset();dialog.close();byId('clear').focus()})
+byId('print').addEventListener('click',()=>{update();window.print()})
+window.addEventListener('beforeprint',update)
+window.addEventListener('pageshow',event=>{if(event.persisted)reset()})
+byId('copy').addEventListener('click',async ()=>{
+ const value=draft.textContent
+ try{
+  await navigator.clipboard.writeText(value)
+  if(draft.textContent===value)show('feedback','Message copied. Photos are shared separately.')
+ }catch{
+  const range=document.createRange()
+  range.selectNodeContents(draft)
+  const selection=window.getSelection()
+  selection.removeAllRanges()
+  selection.addRange(range)
+  show('feedback','Select Copy from your device’s menu, or press Ctrl+C or ⌘C.')
+ }
+})
+reset()
+</script>
+</body>
+</html>

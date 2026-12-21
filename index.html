@@ -94,6 +94,15 @@ h2{display:flex;align-items:center;gap:11px;color:var(--ink);font-size:22px;font
 .end b{color:var(--ink)}
 .quiet{font-size:13px;line-height:1.5;text-align:center;color:var(--hint);padding:14px 0 28px;justify-content:center;gap:7px}
 .quiet svg{height:15px;width:15px}
+.next-tools{width:min(calc(100% - 40px),var(--max));margin:0 auto 32px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:14px}
+.next-tools section{margin:0;padding:22px 24px;display:flex;flex-direction:column;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:16px}
+.next-tools section+section{background:var(--mint);border-color:#cbded0}
+.next-tools h2{margin:8px 0}
+.next-tools p{margin:0 0 16px}
+.next-tools .actions{margin-top:auto;display:flex;align-items:center;flex-wrap:wrap;gap:4px 16px}
+.next-tools a{display:inline-flex;align-items:center;min-height:44px;line-height:1.3;color:var(--ink);font-size:16px;font-weight:650;text-underline-offset:4px;overflow-wrap:anywhere}
+.next-tools .primary{padding:10px 14px;border-radius:10px;text-decoration:none;color:#fff}
+.next-tools a:hover{text-decoration:underline}
 .print{display:none}
 dialog{width:min(380px,calc(100% - 36px));padding:24px;border:none;border-radius:16px;background:#fffefa;color:var(--text)}
 dialog::backdrop{background:#11383069}
@@ -102,6 +111,8 @@ dialog .buttons{justify-content:end}
 .sprites{position:absolute;width:0;height:0;overflow:hidden}
 @media screen and (max-width:730px){
  .tools,.sheet,.quiet{width:min(100% - 24px,var(--max))}
+ .next-tools{width:calc(100% - 24px);grid-template-columns:1fr}
+ .next-tools section{padding:18px 16px}
  .tools{padding:12px 0}
  .buttons{gap:4px}
  .brand{font-size:21px;gap:5px}
@@ -306,6 +317,25 @@ dialog .buttons{justify-content:end}
  </form>
 </main>
 <div class="quiet"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Temporary worksheet. Nothing is sent or saved here. Print or copy before closing.</div>
+<aside class="next-tools screen" aria-label="More from TidyPair">
+ <section aria-labelledby="photo-report">
+  <span class="mini">Free web tool</span>
+  <h2 id="photo-report">Make a photo report</h2>
+  <p>Pair before and after photos by room and flag anything the host needs to fix. Print the report when you’re done.</p>
+  <div class="actions">
+   <a class="primary" target="_blank" rel="noopener noreferrer" href="https://pocket-worksheets.nutty-mug-7275.chatgpt.site/cleaning-photo-report">Open the photo report</a>
+  </div>
+ </section>
+ <section aria-labelledby="android-test">
+  <span class="mini">Android 8+ · Ages 18+</span>
+  <h2 id="android-test">Test TidyPair for 14 days</h2>
+  <p>Testing is free, with no purchases. Request access to the Google Group with your Google Play account and mention TidyPair. Once approved, use the same account to select “Become a tester” on Google Play. Please stay enrolled for 14 consecutive days.</p>
+  <div class="actions">
+   <a class="primary" target="_blank" rel="noopener noreferrer" href="https://groups.google.com/g/pocket-tools-android-test/about">Request group access</a>
+   <a target="_blank" rel="noopener noreferrer" href="https://pocket-tools-android.nutty-mug-7275.chatgpt.site/#tidypair">View sample task</a>
+  </div>
+ </section>
+</aside>
 <dialog id="resetDialog" aria-labelledby="resetTitle">
  <h2 id="resetTitle">Clear this worksheet?</h2>
  <p>The job details, photo checks and note will be cleared.</p>

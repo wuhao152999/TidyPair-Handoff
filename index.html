@@ -321,7 +321,7 @@ dialog .buttons{justify-content:end}
  <section aria-labelledby="photo-report">
   <span class="mini">Free web tool</span>
   <h2 id="photo-report">Make a photo report</h2>
-  <p>Pair before and after photos by room and flag anything the host needs to fix. Print the report when you’re done.</p>
+  <p>Pair before and after photos for one room at a time. Print or save that room’s report as a PDF before you choose Clear and start the next room.</p>
   <div class="actions">
    <a class="primary" target="_blank" rel="noopener noreferrer" href="https://pocket-worksheets.nutty-mug-7275.chatgpt.site/cleaning-photo-report">Open the photo report</a>
   </div>
@@ -329,7 +329,7 @@ dialog .buttons{justify-content:end}
  <section aria-labelledby="android-test">
   <span class="mini">Android 8+ · Ages 18+</span>
   <h2 id="android-test">Test TidyPair for 14 days</h2>
-  <p>Testing is free, with no purchases. Join the Google Group with your Play account. Already a member? Skip to step 2. Open the TidyPair task, select “Become a tester” on Google Play and install with that same account. Please stay opted in for 14 consecutive days.</p>
+  <p>Testing is free. No purchases required. Join the group in the new tab with your Google Play account, then return here for step 2. No approval email is needed. Already a member? Go straight to step 2. Select “Become a tester” on Google Play and install with the same account. Please stay opted in for 14 consecutive days.</p>
   <div class="actions">
    <a class="primary" target="_blank" rel="noopener noreferrer" href="https://groups.google.com/g/pocket-tools-android-test/about">1. Join the group</a>
    <a target="_blank" rel="noopener noreferrer" href="https://pocket-tools-android.nutty-mug-7275.chatgpt.site/#tidypair">2. Find the Play link</a>
@@ -364,7 +364,10 @@ const rows=Array.from(document.querySelectorAll('.row[data-name]'),row=>({
 }))
 function text(id){return byId(id).value.trim().replace(/\s+/g,' ')}
 function show(id,value){byId(id).textContent=value}
-function join(names){return new Intl.ListFormat('en-US',{style:'long',type:'conjunction'}).format(names)}
+function join(names){
+ if(names.length<3)return names.join(' and ')
+ return names.slice(0,-1).join(', ')+', and '+names[names.length-1]
+}
 const shortDate=new Intl.DateTimeFormat('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'})
 function update(){
  const job=text('job'),rawDate=byId('date').valueAsDate,channel=byId('channel')
@@ -428,11 +431,13 @@ byId('print').addEventListener('click',()=>{update();window.print()})
 window.addEventListener('beforeprint',update)
 window.addEventListener('pageshow',event=>{if(event.persisted)reset()})
 byId('copy').addEventListener('click',async ()=>{
+ update()
  const value=draft.textContent
  try{
   await navigator.clipboard.writeText(value)
   if(draft.textContent===value)show('feedback','Message copied. Photos are shared separately.')
- }catch{
+ }catch(err){
+  if(draft.textContent!==value)return
   const range=document.createRange()
   range.selectNodeContents(draft)
   const selection=window.getSelection()

@@ -108,6 +108,11 @@ h2{display:flex;align-items:center;gap:11px;color:var(--ink);font-size:22px;font
 .next-tools a{display:inline-flex;align-items:center;min-height:44px;line-height:1.3;color:var(--ink);font-size:16px;font-weight:650;text-underline-offset:4px;overflow-wrap:anywhere}
 .next-tools .primary{padding:10px 14px;border-radius:10px;text-decoration:none;color:#fff}
 .next-tools a:hover{text-decoration:underline}
+.next-tools details{width:100%;margin-top:12px;border-top:1px solid #c2d6ca}
+.next-tools summary{cursor:pointer;color:var(--ink);font-size:15px;font-weight:650;min-height:44px;padding:12px 0}
+.next-tools details p{font-size:15px;line-height:1.45;margin:4px 0 8px}
+.next-tools details .same-tab{display:flex;width:fit-content;max-width:100%;font-size:15px}
+.next-tools .task-address{display:block;padding:10px 12px;background:#fffefa;border:1px solid var(--line);border-radius:8px;font-size:14px;line-height:1.5;color:var(--ink);overflow-wrap:anywhere;-webkit-user-select:all;user-select:all}
 .print{display:none}
 dialog{width:min(380px,calc(100% - 36px));padding:24px;border:none;border-radius:16px;background:#fffefa;color:var(--text)}
 dialog::backdrop{background:#11383069}
@@ -336,6 +341,12 @@ dialog .buttons{justify-content:end}
    <a class="primary" target="_blank" rel="noopener noreferrer" href="https://pocket-worksheets.nutty-mug-7275.chatgpt.site/cleaning-photo-report">Kitchen example</a>
    <a target="_blank" rel="noopener noreferrer" href="https://pocket-worksheets.nutty-mug-7275.chatgpt.site/cleaning-photo-report#try-example">Bedroom example</a>
   </div>
+  <details>
+   <summary>Links won’t open? Use this tab</summary>
+   <p>Copy your message or print the checklist first. Leaving this page can clear your work.</p>
+   <a class="same-tab" href="https://pocket-worksheets.nutty-mug-7275.chatgpt.site/cleaning-photo-report" target="_self" rel="noreferrer">Open kitchen example</a>
+   <a class="same-tab" href="https://pocket-worksheets.nutty-mug-7275.chatgpt.site/cleaning-photo-report#try-example" target="_self" rel="noreferrer">Open bedroom example</a>
+  </details>
  </section>
  <section aria-labelledby="android-test">
   <span class="mini">Android 8+ · Ages 18+ · Free</span>
@@ -348,6 +359,16 @@ dialog .buttons{justify-content:end}
    <a target="_blank" rel="noopener noreferrer" href="https://play.google.com/apps/testing/com.opcdev.tidypair">2. Open Google Play</a>
    <a target="_blank" rel="noopener noreferrer" href="https://pocket-tools-android.nutty-mug-7275.chatgpt.site/tidypair">Task and help</a>
   </div>
+  <details>
+   <summary>Links won’t open? Use this tab</summary>
+   <p>Copy your message or print the checklist first. Leaving this page can clear your work.</p>
+   <p>After joining, come back here for step 2.</p>
+   <a class="same-tab" href="https://groups.google.com/g/pocket-tools-android-test/about" target="_self" rel="noreferrer">1. Join the group</a>
+   <a class="same-tab" href="https://play.google.com/apps/testing/com.opcdev.tidypair" target="_self" rel="noreferrer">2. Open Google Play</a>
+   <a class="same-tab" href="https://pocket-tools-android.nutty-mug-7275.chatgpt.site/tidypair" target="_self" rel="noreferrer">View task and help</a>
+   <p>Or copy this address into your browser to see both steps.</p>
+   <span class="task-address" tabindex="0">https://pocket-tools-android.nutty-mug-7275.chatgpt.site/tidypair</span>
+  </details>
  </section>
 </aside>
 <dialog id="resetDialog" aria-labelledby="resetTitle">

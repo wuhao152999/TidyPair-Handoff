@@ -108,6 +108,11 @@ h2{display:flex;align-items:center;gap:11px;color:var(--ink);font-size:22px;font
 .next-tools a{display:inline-flex;align-items:center;min-height:44px;line-height:1.3;color:var(--ink);font-size:16px;font-weight:650;text-underline-offset:4px;overflow-wrap:anywhere}
 .next-tools .primary{padding:10px 14px;border-radius:10px;text-decoration:none;color:#fff}
 .next-tools a:hover{text-decoration:underline}
+.next-tools .iphone-report{margin-top:16px;padding-top:14px;border-top:1px solid #c2d6ca;scroll-margin-top:56px}
+.iphone-report h3{font-size:1.1rem;margin:0 0 6px}
+.next-tools .iphone-report p{margin-bottom:4px}
+.iphone-report:target h3{background:var(--lime);border-radius:4px}
+.next-tools .iphone-report a{max-width:100%;padding:.5rem 0}
 .next-tools details{width:100%;margin-top:12px;border-top:1px solid #c2d6ca}
 .next-tools summary{cursor:pointer;color:var(--ink);font-size:15px;font-weight:650;min-height:44px;padding:12px 0}
 .next-tools details p{font-size:15px;line-height:1.45;margin:4px 0 8px}
@@ -266,6 +271,7 @@ dialog .buttons{justify-content:end}
    <a class="download screen" href="Turnover-Handoff.pdf" download="Turnover-Handoff.pdf" type="application/pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Download blank PDF (1 page)</a>
    <nav class="shortcuts screen" aria-label="Jump to">
     <a href="#photo-report">Photo report</a>
+    <a href="#iphone-report">For iPhone</a>
     <a href="#android-test">For Android</a>
    </nav>
   </div>
@@ -336,16 +342,21 @@ dialog .buttons{justify-content:end}
   <span class="mini">Free web tool</span>
   <h2 id="photo-report">Make a photo report</h2>
   <p>Open either example in a new tab. Add your own before and after photos, then save one room at a time as a PDF. Save before you choose Clear.</p>
-  <p>Need both rooms in one PDF? Add them to the same job in TidyPair for iPhone.</p>
   <div class="actions">
    <a class="primary" target="_blank" rel="noopener noreferrer" href="https://pocket-worksheets.nutty-mug-7275.chatgpt.site/cleaning-photo-report">Kitchen example</a>
    <a target="_blank" rel="noopener noreferrer" href="https://pocket-worksheets.nutty-mug-7275.chatgpt.site/cleaning-photo-report#try-example">Bedroom example</a>
+  </div>
+  <div class="iphone-report" id="iphone-report" tabindex="-1">
+   <h3>Need both rooms in one PDF?</h3>
+   <p>Add both rooms to one job in TidyPair for iPhone. Free to download with optional Pro.</p>
+   <a target="_blank" rel="noopener noreferrer" href="https://pocket-worksheets.nutty-mug-7275.chatgpt.site/cleaning-photo-report#iphone">Choose your App Store region (new tab)</a>
   </div>
   <details>
    <summary>Links won’t open? Use this tab</summary>
    <p>Copy your message or print the checklist first. Leaving this page can clear your work.</p>
    <a class="same-tab" href="https://pocket-worksheets.nutty-mug-7275.chatgpt.site/cleaning-photo-report" target="_self" rel="noreferrer">Open kitchen example</a>
    <a class="same-tab" href="https://pocket-worksheets.nutty-mug-7275.chatgpt.site/cleaning-photo-report#try-example" target="_self" rel="noreferrer">Open bedroom example</a>
+   <a class="same-tab" href="https://pocket-worksheets.nutty-mug-7275.chatgpt.site/cleaning-photo-report#iphone" target="_self" rel="noreferrer">Choose your iPhone region in this tab</a>
   </details>
  </section>
  <section aria-labelledby="android-test">

@@ -497,5 +497,19 @@ byId('copy').addEventListener('click',async ()=>{
 })
 reset()
 </script>
+<script id="report-region">
+(() => {
+  const match = /^#store=([a-z]{2})$/.exec(location.hash);
+  if (!match || match[1] === 'us') return;
+  const available = 'af al dz ao ai ag ar am au az bs bh bb by bz bj bm bt bo ba bw br vg bn bf kh cm ca cv ky td cl co cg cd cr ci dm do ec eg sv sz fj ga gm ge gh gd gt gw gy hn hk is in id iq il jm jp jo kz ke xk kw kg la lb lr ly mo mg mw my mv ml mr mu mx fm md mn me ms ma mz mm na nr np nz ni ne ng mk no om pk pw pa pg py pe ph qa ru rw st sa sn rs sc sl sg sb za kr lk kn lc vc sr ch tw tj tz th to tt tn tr tm tc ug ua ae gb us uy uz vu ve vn ye zm zw'.split(' ');
+  if (!available.includes(match[1])) return;
+  const report = 'https://pocket-worksheets.nutty-mug-7275.chatgpt.site/cleaning-photo-report';
+  for (const link of document.querySelectorAll('.next-tools a')) {
+    const path = link.getAttribute('href');
+    if (![report, report + '#try-example', report + '#iphone'].includes(path)) continue;
+    link.setAttribute('href', path + (path === report ? '#' : '&') + 'store=' + match[1]);
+  }
+})();
+</script>
 </body>
 </html>
